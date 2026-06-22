@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#161310">
+<title>Norte</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Norte">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#161310;--surface:#211D18;--surface-2:#2C2620;--line:#3A332A;--text:#EDE6D8;--muted:#9A9081;
+    --bronze:#A87A3C;--gold:#E0A93A;--ember:#D45A2E;--purple:#6E3556;--grace:#F2C879;--grace-veil:rgba(242,200,121,.12);
+    --display:"Cinzel",serif;--body:"EB Garamond",serif}
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  body{background:radial-gradient(1000px 520px at 50% -12%,#1d1813,transparent 60%),var(--bg);color:var(--text);
+    font-family:var(--body);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh;
+    padding:calc(env(safe-area-inset-top) + 6px) 16px calc(88px + env(safe-area-inset-bottom))}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.04;z-index:0;
+    background:repeating-linear-gradient(115deg,#fff 0 1px,transparent 1px 140px),repeating-linear-gradient(60deg,#fff 0 1px,transparent 1px 220px)}
+  .app{max-width:460px;margin:0 auto;position:relative;z-index:1}
+  .top{display:flex;align-items:center;justify-content:space-between;padding:14px 2px 11px;border-bottom:1px solid var(--line)}
+  .top .b{display:flex;align-items:center;gap:9px}.top svg.star{width:24px;height:24px}
+  .brand{font-family:var(--display);font-weight:700;letter-spacing:.24em;font-size:18px;margin-left:.24em;
+    background:linear-gradient(180deg,#F4E4BE,var(--gold) 60%,var(--bronze));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .dt{font-size:13px;color:var(--muted)}
+  .credo{font-family:var(--display);font-size:9.5px;letter-spacing:.36em;color:var(--bronze);text-transform:uppercase;text-align:center;margin:11px 0 18px}
+  .view{display:none;animation:fade .3s ease}.view.on{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .greet{font-family:var(--display);font-weight:500;font-size:20px;letter-spacing:.03em}
+  .sub{color:var(--muted);font-style:italic;font-size:15.5px;margin:3px 0 20px}
+  .lbl{font-family:var(--display);font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--muted);margin:18px 0 11px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:15px 16px;margin-bottom:13px}
+  .promessa{background:linear-gradient(180deg,var(--surface-2),var(--surface));border:1px solid #4a3a1e}
+  .promessa .pl{font-family:var(--display);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:7px}
+  .promessa .pt{font-size:18px;color:var(--text);font-style:italic}
+  .promessa .fx{margin-top:9px;color:#bdb09a;font-style:italic;font-size:14.5px}
+  .frente{display:flex;align-items:center;gap:13px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin-bottom:11px}
+  .frente .info{flex:1;min-width:0}
+  .frente .fn{font-family:var(--display);letter-spacing:.08em;font-size:14px;color:var(--gold);text-transform:uppercase}
+  .frente .fx{color:#cdbfa6;font-style:italic;font-size:14px;margin-top:3px}
+  .frente .freq{font-size:11px;color:var(--muted);margin-top:4px}
+  .chk{flex:none;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--bronze);background:none;color:var(--bronze);
+    font-size:20px;display:grid;place-items:center;cursor:pointer;transition:.25s}
+  .chk.done{background:linear-gradient(180deg,var(--gold),var(--bronze));border-color:var(--gold);color:#1a1410;box-shadow:0 0 16px -3px rgba(224,169,58,.5)}
+  .march{display:flex;align-items:center;gap:13px;margin:6px 0 4px}
+  .flame{width:30px;height:38px;flex:none;filter:drop-shadow(0 0 9px rgba(224,169,58,.5));animation:flick 3.4s ease-in-out infinite}
+  @keyframes flick{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-1px) scale(1.05)}}
+  .march .big{font-family:var(--display);font-weight:700;font-size:25px;color:var(--gold);line-height:1}
+  .march .big small{font-family:var(--body);font-weight:400;font-size:14px;color:var(--muted);display:block;font-style:italic;margin-top:3px}
+  .btn{display:block;width:100%;text-align:center;background:linear-gradient(180deg,#2a2118,#211a13);border:1px solid var(--bronze);
+    color:var(--gold);font-family:var(--display);letter-spacing:.12em;font-size:12.5px;text-transform:uppercase;padding:15px;border-radius:13px;cursor:pointer;margin:6px 0}
+  .btn:disabled{opacity:.4}
+  .btn.ghost{background:none;border-color:var(--line);color:var(--muted)}
+  .seal{margin:22px 0 4px;text-align:center;font-style:italic;color:#c9bca3;font-size:16px;line-height:1.5}
+  .seal cite{display:block;font-style:normal;font-family:var(--display);font-size:9.5px;letter-spacing:.14em;color:var(--bronze);margin-top:8px;text-transform:uppercase}
+  .pillars{display:flex;align-items:flex-end;justify-content:space-around;gap:14px;height:114px;margin:4px 0 6px}
+  .col{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;max-width:86px}
+  .shaft{width:32px;flex:1;border-radius:5px 5px 2px 2px;position:relative;overflow:hidden;background:linear-gradient(180deg,#2a241d,#221d17);border:1px solid #322b22}
+  .fill{position:absolute;left:0;right:0;bottom:0;transition:height .9s ease;background:repeating-linear-gradient(90deg,rgba(0,0,0,.22) 0 2px,transparent 2px 6px),linear-gradient(180deg,var(--gold),var(--bronze));border-top:1px solid #F0D89A}
+  .cname{font-size:12px;color:var(--text)}.cstate{font-size:10.5px;color:var(--muted);margin-top:-4px}
+  .entry{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 15px;margin-bottom:12px}
+  .entry .ed{font-family:var(--display);letter-spacing:.14em;font-size:12px;color:var(--gold);text-transform:uppercase}
+  .entry .fld{margin-top:9px;font-size:15px;color:#cdbfa6}
+  .entry .fld b{font-family:var(--display);font-size:10px;letter-spacing:.14em;text-transform:uppercase;display:block;margin-bottom:1px}
+  .entry .fld.h b{color:var(--bronze)}.entry .fld.f b{color:var(--ember)}.entry .fld.g b{color:var(--grace)}
+  .entry .sl{font-style:italic;color:#c9bca3;margin-top:11px;font-size:15px}.entry .sl span{color:var(--bronze)}
+  nav{position:fixed;left:0;right:0;bottom:0;z-index:5;background:rgba(18,15,12,.93);backdrop-filter:blur(10px);border-top:1px solid var(--line);
+    display:flex;justify-content:space-around;padding:8px 0 calc(8px + env(safe-area-inset-bottom))}
+  nav button{background:none;border:none;color:var(--muted);font-family:var(--display);font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+    display:flex;flex-direction:column;align-items:center;gap:5px;padding:6px 16px;cursor:pointer}
+  nav button svg{width:21px;height:21px;stroke:var(--muted);fill:none}nav button.on{color:var(--gold)}nav button.on svg{stroke:var(--gold)}
+  .modal{position:fixed;inset:0;z-index:20;background:rgba(10,8,6,.72);backdrop-filter:blur(6px);display:none;align-items:flex-end;justify-content:center}
+  .modal.on{display:flex}
+  .sheet{background:var(--bg);border:1px solid var(--line);border-bottom:none;border-radius:22px 22px 0 0;width:100%;max-width:460px;
+    max-height:92vh;overflow-y:auto;padding:24px 20px calc(28px + env(safe-area-inset-bottom));animation:up .35s ease}
+  @keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+  .sheet h2{font-family:var(--display);font-weight:600;letter-spacing:.08em;font-size:18px;color:var(--gold);text-align:center}
+  .sheet .ask{color:var(--muted);font-style:italic;text-align:center;font-size:15px;margin:5px 0 16px}
+  .q{margin:16px 0}
+  .q label{font-family:var(--display);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--bronze);display:block;margin-bottom:7px}
+  .q .hint{font-family:var(--body);text-transform:none;letter-spacing:0;color:var(--muted);font-style:italic;font-size:13.5px}
+  textarea,input[type=text]{width:100%;background:var(--surface);border:1px solid var(--line);border-radius:11px;color:var(--text);
+    font-family:var(--body);font-size:16.5px;padding:12px 13px;resize:vertical;line-height:1.5}
+  textarea:focus,input:focus{outline:none;border-color:var(--bronze)}
+  .chips{display:flex;gap:9px;flex-wrap:wrap}
+  .chip{border:1px solid var(--line);border-radius:20px;padding:9px 16px;font-size:15px;color:var(--muted);cursor:pointer;user-select:none}
+  .chip.sel{border-color:var(--gold);color:var(--gold);background:rgba(224,169,58,.08)}
+  .empty{color:var(--muted);font-style:italic;text-align:center;padding:30px 0;font-size:15.5px;line-height:1.6}
+  .foot{text-align:center;color:#5f584d;font-size:12px;margin:26px 0 4px}
+  /* ONBOARDING */
+  #onb{position:fixed;inset:0;z-index:40;background:var(--bg);display:none;flex-direction:column;
+    padding:calc(env(safe-area-inset-top) + 30px) 22px calc(26px + env(safe-area-inset-bottom));overflow-y:auto}
+  #onb.on{display:flex}
+  #onb .star{width:48px;height:48px;margin:0 auto 18px;display:block;filter:drop-shadow(0 0 14px var(--grace-veil))}
+  #onb .ob-body{flex:1;display:flex;flex-direction:column;justify-content:center;max-width:420px;margin:0 auto;width:100%}
+  #onb h1{font-family:var(--display);font-weight:700;letter-spacing:.18em;font-size:30px;text-align:center;
+    background:linear-gradient(180deg,#F4E4BE,var(--gold) 60%,var(--bronze));-webkit-background-clip:text;background-clip:text;color:transparent;margin-left:.18em}
+  #onb .ob-credo{font-family:var(--display);letter-spacing:.4em;font-size:11px;color:var(--bronze);text-transform:uppercase;text-align:center;margin:12px 0 0 .4em}
+  #onb .ob-h{font-family:var(--display);font-weight:500;font-size:22px;letter-spacing:.02em;text-align:center;margin-bottom:8px}
+  #onb .ob-p{color:var(--muted);font-style:italic;text-align:center;font-size:16px;margin-bottom:22px;line-height:1.5}
+  #onb .ob-foot{max-width:420px;margin:18px auto 0;width:100%}
+  #onb .dots{display:flex;gap:7px;justify-content:center;margin-bottom:16px}
+  #onb .dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}#onb .dots i.on{background:var(--gold)}
+</style>
+</head>
+<body>
+
+<!-- ONBOARDING -->
+<div id="onb"><div class="ob-body" id="ob-body"></div>
+  <div class="ob-foot"><div class="dots" id="ob-dots"></div><button class="btn" id="ob-btn">Continuar</button></div>
+</div>
+
+<div class="app" id="main" style="display:none">
+  <div class="top">
+    <div class="b">
+      <svg class="star" viewBox="0 0 100 100" fill="none"><path d="M50 4 L57 43 L96 50 L57 57 L50 96 L43 57 L4 50 L43 43 Z" fill="url(#g)"/><circle cx="50" cy="50" r="4" fill="#E0A93A"/><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4E4BE"/><stop offset="1" stop-color="#A87A3C"/></linearGradient></defs></svg>
+      <span class="brand">NORTE</span>
+    </div><span class="dt" id="dt">—</span>
+  </div>
+  <div class="credo">honra · fogo · graça</div>
+
+  <section class="view on" id="hoje">
+    <div class="greet" id="greet"></div><div class="sub" id="sub"></div>
+    <div id="promessa-slot"></div>
+    <div class="lbl">As frentes de hoje</div><div id="frentes-hoje"></div>
+    <button class="btn ghost" id="btn-noite">✦ Fechar o dia — a Crônica</button>
+  </section>
+
+  <section class="view" id="foro">
+    <div class="lbl">A marcha</div>
+    <div class="march"><svg class="flame" viewBox="0 0 40 50"><path d="M20 1c3 11-7 12-7 22 0-6-5-7-5-12-4 6-5 10-5 16 0 12 8 22 17 22s17-9 17-21c0-13-9-17-12-28-1 6-5 8-5 14 0-7 5-9 0-13z" fill="url(#fl)"/><defs><linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6E0B0"/><stop offset=".5" stop-color="#E0A93A"/><stop offset="1" stop-color="#D45A2E"/></linearGradient></defs></svg><div class="big" id="march"></div></div>
+    <div class="lbl">As frentes</div><div class="pillars" id="pillars"></div>
+    <div class="seal" id="seal"></div>
+    <div class="foot">por frente: votos nos últimos 30 dias · a chama não zera</div>
+  </section>
+
+  <section class="view" id="cronica">
+    <div class="lbl">A Crônica</div>
+    <button class="btn" id="btn-escrever">✦ Escrever a página de hoje</button>
+    <div id="entries"></div>
+  </section>
+</div>
+
+<nav id="nav" style="display:none">
+  <button class="on" data-v="hoje"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Hoje</button>
+  <button data-v="foro"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M6 21V8M12 21V4M18 21V11"/></svg>Foro</button>
+  <button data-v="cronica"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M5 4h11l3 3v13H5zM9 9h7M9 13h7M9 17h4"/></svg>Crônica</button>
+</nav>
+
+<div class="modal" id="m-manha"><div class="sheet">
+  <h2>O conselho de guerra</h2><div class="ask">a manhã decide o dia. mata o vácuo antes dele abrir.</div>
+  <div class="q"><label>Qual frente hoje?</label><div class="chips" id="manha-frentes"></div></div>
+  <div class="q"><label>A UMA promessa de hoje <span class="hint">— a si mesmo</span></label><textarea id="m-promise" rows="2" placeholder="hoje eu prometo..."></textarea></div>
+  <div class="q"><label>Se-então <span class="hint">— quando [gatilho], eu faço [ação]</span></label><textarea id="m-ifthen" rows="2" placeholder="quando eu terminar o almoço, eu..."></textarea></div>
+  <div class="q"><label>E se der errado? <span class="hint">— o obstáculo + teu plano</span></label><textarea id="m-woop" rows="2" placeholder="se vier a vontade de adiar, então eu..."></textarea></div>
+  <button class="btn" id="save-manha">Selar o dia</button><button class="btn ghost" onclick="closeM('m-manha')">depois</button>
+</div></div>
+
+<div class="modal" id="m-noite"><div class="sheet">
+  <h2>O exame da noite</h2><div class="ask">olha pra trás com honestidade e com graça.</div>
+  <div class="q"><label>🏛️ Honra <span class="hint">— que homem você foi? o que cumpriu?</span></label><textarea id="n-honra" rows="2"></textarea></div>
+  <div class="q"><label>⚔️ Fogo <span class="hint">— onde você avançou?</span></label><textarea id="n-fogo" rows="2"></textarea></div>
+  <div class="q"><label>🕊️ Graça <span class="hint">— o que você perdoa, o que recomeça?</span></label><textarea id="n-graca" rows="2"></textarea></div>
+  <button class="btn" id="save-noite">Gravar a página</button><button class="btn ghost" onclick="closeM('m-noite')">depois</button>
+</div></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const KEY='norte_state_v1';
+const today=()=>new Date().toLocaleDateString('sv',{timeZone:'America/Campo_Grande'});
+const MAXIMS=[
+ {q:"Não percas mais tempo discutindo o que um bom homem deve ser. Sê um.",a:"Marco Aurélio · Meditações 10.16"},
+ {q:"Levanto-me para a obra de um ser humano.",a:"Marco Aurélio · 5.1"},
+ {q:"Melhor é o que governa o seu espírito do que o que toma uma cidade.",a:"Provérbios 16:32"},
+ {q:"Procura um reino à tua altura.",a:"dito a Alexandre · Plutarco"},
+ {q:"...movido de íntima compaixão, correu e lançou-se ao seu pescoço.",a:"Lucas 15:20 — o filho pródigo"},
+ {q:"O temor do Senhor é o princípio da sabedoria.",a:"Provérbios 9:10"}];
+const OPCOES=[
+ {id:"treino",nome:"Treino",next:"vestir a roupa e ir."},
+ {id:"corrida",nome:"Corrida",next:"calçar o tênis e descer."},
+ {id:"leitura",nome:"Leitura",next:"uma página. só uma."},
+ {id:"guitarra",nome:"Guitarra",next:"10 minutos. pegar o violão."},
+ {id:"construir",nome:"Construir",next:"um bloco de foco."},
+ {id:"oracao",nome:"Oração",next:"um minuto, em silêncio."}];
+const fresh=()=>({onboarded:false,name:"",why:"",start:today(),frentes:[],promessa:null,cronica:[]});
+let S=JSON.parse(localStorage.getItem(KEY)||'null')||fresh();
+const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
+const dayNum=()=>{const a=new Date(S.start+'T00:00'),b=new Date(today()+'T00:00');return Math.max(1,Math.round((b-a)/864e5)+1);};
+const freq=f=>{const l=new Date(today()+'T00:00');l.setDate(l.getDate()-30);return (f.done||[]).filter(d=>new Date(d+'T00:00')>=l).length;};
+const totalVotos=()=>S.frentes.reduce((s,f)=>s+(f.done||[]).length,0);
+const maxim=()=>MAXIMS[(dayNum()-1)%MAXIMS.length];
+const doneToday=f=>(f.done||[]).includes(today());
+
+/* ---------- ONBOARDING ---------- */
+let ob={i:0,sel:new Set(['treino','corrida','leitura'])};
+const STEPS=[
+ {render:()=>`<svg class="star" viewBox="0 0 100 100" fill="none"><path d="M50 4 L57 43 L96 50 L57 57 L50 96 L43 57 L4 50 L43 43 Z" fill="url(#g2)"/><circle cx="50" cy="50" r="4" fill="#E0A93A"/><defs><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4E4BE"/><stop offset="1" stop-color="#A87A3C"/></linearGradient></defs></svg>
+   <h1>NORTE</h1><div class="ob-credo">honra · fogo · graça</div>
+   <p class="ob-p" style="margin-top:24px">o sistema que te mantém apontado pro homem que você foi criado pra ser. a tua campanha começa aqui.</p>`, btn:"Começar"},
+ {render:()=>`<div class="ob-h">Como eu te chamo?</div><div class="ob-p">só pra eu falar contigo, não com um usuário.</div>
+   <input type="text" id="ob-name" placeholder="teu nome" value="${S.name||''}">`, btn:"Continuar",
+   next:()=>{S.name=($('#ob-name').value||'').trim();}},
+ {render:()=>`<div class="ob-h">Por que você está aqui?</div><div class="ob-p">quem você quer se tornar? escreve do teu jeito — isso é a tua bússola.</div>
+   <textarea id="ob-why" rows="4" placeholder="eu quero me tornar...">${S.why||''}</textarea>`, btn:"Continuar",
+   next:()=>{S.why=($('#ob-why').value||'').trim();}},
+ {render:()=>`<div class="ob-h">Tuas primeiras frentes</div><div class="ob-p">poucas. a campanha se ganha por frentes, não tudo de uma vez.</div>
+   <div class="chips" id="ob-frentes">${OPCOES.map(o=>`<span class="chip ${ob.sel.has(o.id)?'sel':''}" data-id="${o.id}">${o.nome}</span>`).join('')}</div>`, btn:"Continuar"},
+ {render:()=>`<div class="ob-h">Teu primeiro voto</div><div class="ob-p">a UMA promessa que você faz a si mesmo hoje. pequena o bastante pra ser impossível falhar.</div>
+   <textarea id="ob-vote" rows="2" placeholder="hoje eu prometo..."></textarea>`, btn:"Erguer o Norte",
+   next:()=>{const v=($('#ob-vote').value||'').trim();if(v)S.promessa={date:today(),promise:v,ifthen:"",woop:"",frente:null};}}
+];
+function renderOb(){
+  const st=STEPS[ob.i];
+  $('#ob-body').innerHTML=st.render();
+  $('#ob-dots').innerHTML=STEPS.map((_,k)=>`<i class="${k===ob.i?'on':''}"></i>`).join('');
+  $('#ob-btn').textContent=st.btn;
+  if(ob.i===3){$$('#ob-frentes .chip').forEach(c=>c.onclick=()=>{const id=c.dataset.id;ob.sel.has(id)?ob.sel.delete(id):ob.sel.add(id);c.classList.toggle('sel');});}
+}
+$('#ob-btn').onclick=()=>{
+  const st=STEPS[ob.i]; if(st.next)st.next();
+  if(ob.i===STEPS.length-1){
+    S.frentes=OPCOES.filter(o=>ob.sel.has(o.id)).map(o=>({id:o.id,nome:o.nome,tipo:'new',estado:'nova frente',next:'a versão mínima — '+o.next,done:[]}));
+    S.start=today(); S.onboarded=true; save(); startApp();
+    return;
+  }
+  ob.i++; renderOb();
+};
+
+/* ---------- APP ---------- */
+function renderHoje(){
+  $('#dt').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'short',day:'numeric',month:'short'});
+  const h=new Date().getHours();
+  $('#greet').textContent=(h<12?"Bom dia":h<18?"Boa tarde":"Boa noite")+(S.name?", "+S.name:"")+".";
+  $('#sub').textContent=S.why||"a campanha começou.";
+  const p=S.promessa;
+  if(p&&p.date===today()){$('#promessa-slot').innerHTML=`<div class="card promessa"><div class="pl">A promessa de hoje</div><div class="pt">"${esc(p.promise)}"</div>${p.ifthen?`<div class="fx">↳ ${esc(p.ifthen)}</div>`:''}</div>`;}
+  else{$('#promessa-slot').innerHTML=`<button class="btn" id="btn-manha">✦ Selar o dia — o conselho de guerra</button>`;$('#btn-manha').onclick=openManha;}
+  $('#frentes-hoje').innerHTML=S.frentes.map((f,i)=>`<div class="frente"><div class="info"><div class="fn">${esc(f.nome)}</div><div class="fx">${esc(f.next)}</div><div class="freq">${freq(f)} votos · 30d</div></div><button class="chk ${doneToday(f)?'done':''}" data-i="${i}">${doneToday(f)?'✓':''}</button></div>`).join('')||'<div class="empty">Nenhuma frente ainda.</div>';
+  $$('#frentes-hoje .chk').forEach(b=>b.onclick=()=>{const f=S.frentes[b.dataset.i];const d=f.done||(f.done=[]);const t=today();const k=d.indexOf(t);k<0?d.push(t):d.splice(k,1);save();renderHoje();});
+}
+function renderForo(){
+  $('#march').innerHTML=`Dia ${dayNum()}<small>${totalVotos()} voto${totalVotos()===1?'':'s'} depositado${totalVotos()===1?'':'s'} — a chama não zera</small>`;
+  const mx=Math.max(3,...S.frentes.map(freq));
+  $('#pillars').innerHTML=S.frentes.map(f=>{const ht=Math.round((freq(f)/mx)*84)+10;return `<div class="col"><div class="shaft"><div class="fill" style="height:${ht}%"></div></div><div class="cname">${esc(f.nome)}</div><div class="cstate">${freq(f)}</div></div>`;}).join('');
+  const m=maxim();$('#seal').innerHTML=`"${m.q}"<cite>${m.a}</cite>`;
+}
+function renderCronica(){
+  if(!S.cronica.length){$('#entries').innerHTML='<div class="empty">Tua história começa hoje.<br>Fecha o dia e escreve a primeira página.</div>';return;}
+  $('#entries').innerHTML=[...S.cronica].reverse().map(e=>{const d=new Date(e.date+'T00:00').toLocaleDateString('pt-BR',{day:'numeric',month:'long'});
+   return `<div class="entry"><div class="ed">${d}</div>${e.honra?`<div class="fld h"><b>Honra</b>${esc(e.honra)}</div>`:''}${e.fogo?`<div class="fld f"><b>Fogo</b>${esc(e.fogo)}</div>`:''}${e.graca?`<div class="fld g"><b>Graça</b>${esc(e.graca)}</div>`:''}${e.seal?`<div class="sl">"${e.seal.q}" <span>— ${e.seal.a}</span></div>`:''}</div>`;}).join('');
+}
+const esc=s=>(s||'').replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]));
+let manhaFrente=null;
+function openManha(){manhaFrente=null;
+  $('#manha-frentes').innerHTML=S.frentes.map(f=>`<span class="chip" data-id="${f.id}">${esc(f.nome)}</span>`).join('');
+  $$('#manha-frentes .chip').forEach(c=>c.onclick=()=>{$$('#manha-frentes .chip').forEach(x=>x.classList.remove('sel'));c.classList.add('sel');manhaFrente=c.dataset.id;});
+  $('#m-promise').value='';$('#m-ifthen').value='';$('#m-woop').value='';openM('m-manha');}
+$('#save-manha').onclick=()=>{const pr=$('#m-promise').value.trim();if(!pr){$('#m-promise').focus();return;}
+  S.promessa={date:today(),promise:pr,ifthen:$('#m-ifthen').value.trim(),woop:$('#m-woop').value.trim(),frente:manhaFrente};save();closeM('m-manha');renderHoje();};
+function openNoite(){['n-honra','n-fogo','n-graca'].forEach(id=>$('#'+id).value='');const ex=S.cronica.find(e=>e.date===today());if(ex){$('#n-honra').value=ex.honra||'';$('#n-fogo').value=ex.fogo||'';$('#n-graca').value=ex.graca||'';}openM('m-noite');}
+$('#save-noite').onclick=()=>{const h=$('#n-honra').value.trim(),f=$('#n-fogo').value.trim(),g=$('#n-graca').value.trim();if(!h&&!f&&!g){closeM('m-noite');return;}
+  const t=today(),ex=S.cronica.find(e=>e.date===t),data={date:t,honra:h,fogo:f,graca:g,seal:maxim()};
+  if(ex)Object.assign(ex,data);else S.cronica.push(data);save();closeM('m-noite');go('cronica');};
+function openM(id){$('#'+id).classList.add('on');}function closeM(id){$('#'+id).classList.remove('on');}
+function go(v){$$('#nav button').forEach(x=>x.classList.toggle('on',x.dataset.v===v));$$('.view').forEach(s=>s.classList.toggle('on',s.id===v));
+  if(v==='hoje')renderHoje();if(v==='foro')renderForo();if(v==='cronica')renderCronica();window.scrollTo({top:0});}
+$$('#nav button').forEach(b=>b.onclick=()=>go(b.dataset.v));
+$('#btn-noite').onclick=openNoite;$('#btn-escrever').onclick=openNoite;
+
+function startApp(){$('#onb').classList.remove('on');$('#main').style.display='';$('#nav').style.display='';renderHoje();renderForo();renderCronica();}
+if(S.onboarded){startApp();}else{$('#onb').classList.add('on');renderOb();}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
